@@ -16,6 +16,7 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.3.5",
+		"browser-fs-access": "^0.39.0",
 		"pinia": "^4.0.3",
 		"tailwindcss": "^4.3.5",
 		"vue": "^3.5.42",

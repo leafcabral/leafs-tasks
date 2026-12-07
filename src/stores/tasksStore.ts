@@ -1,4 +1,4 @@
-import { type Task } from '@/components/FormTask.vue'
+import type { Task } from '@/models/task.model'
 import { fileSave, type FileWithHandle } from 'browser-fs-access'
 import { get as getIDB, set as setIDB } from 'idb-keyval'
 import { defineStore } from 'pinia'
@@ -72,7 +72,7 @@ export const useTaskStore = defineStore('tasks', () => {
 	}
 
 	const deleteTask = (id: string) => {
-		const index = tasks.value.findIndex((task) => task.uid === id)
+		const index = tasks.value.findIndex((task) => task.id === id)
 		if (index === -1) {
 			console.warn(`Failed to find task of id ${id}`)
 			return

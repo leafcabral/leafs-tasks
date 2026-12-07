@@ -51,7 +51,7 @@
 			<button @click.prevent="taskStore.removeFile">Remove File</button>
 		</div>
 
-		<TaskItem v-for="task in taskStore.tasks" :key="task.uid" :task="task" />
+		<TaskItem v-for="task in taskStore.tasks" :key="task.id" :task="task" />
 	</main>
 </template>
 

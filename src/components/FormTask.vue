@@ -1,31 +1,30 @@
 <script setup lang="ts">
+	import { newTask, type Task } from '@/models/task.model'
 	import { ref } from 'vue'
-
-	export type Task = { uid: string; name: string }
+	import BaseInput from './BaseInput.vue'
 
 	const emit = defineEmits<{
 		submit: [Task]
 	}>()
 
-	const taskName = ref('')
+	const task = ref<Task>(newTask())
 
 	const addTask = () => {
-		emit('submit', { uid: crypto.randomUUID(), name: taskName.value })
+		emit('submit', task.value)
 	}
 </script>
 
 <template>
 	<form
 		@submit.prevent="addTask"
-		class="w-fit flex flex-col gap-4 border-4 border-black items-center p-4"
+		class="w-fit flex flex-col gap-4 border-4 border-black items-center p-4 *:w-50"
 	>
-		<input
-			type="text"
-			v-model="taskName"
-			required
-			placeholder="Task Name"
-			class="border-2 border-black bg-gray-300 px-2 w-40"
-		/>
-		<button type="submit" class="bg-amber-400 w-fit px-4">Create Task</button>
+		<BaseInput v-model="task.name" placeholder="Name" required />
+		<BaseInput v-model="task.description" placeholder="Description" />
+
+		<BaseInput v-model="task.date" placeholder="Date" type="date" />
+		<BaseInput v-model="task.time" placeholder="Time" type="time" />
+
+		<button type="submit" class="bg-amber-400 w-40! px-4">Create Task</button>
 	</form>
 </template>

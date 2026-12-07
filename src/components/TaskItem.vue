@@ -1,15 +1,14 @@
 <script setup lang="ts">
+	import { useTaskStore } from '@/stores/tasksStore.ts'
 	import type { Task } from './FormTask.vue'
 
 	const props = defineProps<{
 		task: Task
 	}>()
 
-	const emit = defineEmits<{
-		delete: [id: string]
-	}>()
+	const taskStore = useTaskStore()
 
-	const deleteTask = () => emit('delete', props.task.uid)
+	const deleteTask = () => taskStore.deleteTask(props.task.uid)
 </script>
 
 <template>

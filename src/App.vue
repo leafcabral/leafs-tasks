@@ -1,84 +1,37 @@
 <script setup lang="ts">
-	import { onMounted, onUnmounted, ref } from 'vue'
+	import { onMounted, onUnmounted } from 'vue'
 	import PageHeader from '@/components/PageHeader.vue'
-	import { fileOpen, fileSave } from 'browser-fs-access'
-	import FormTask, { type Task } from '@/components/FormTask.vue'
-	import { get, set } from 'idb-keyval'
+	import { fileOpen } from 'browser-fs-access'
+	import FormTask from '@/components/FormTask.vue'
+	import { set } from 'idb-keyval'
 	import TaskItem from './components/TaskItem.vue'
+	import { FILE_MIME_TYPE, IDB_KEY_FILE, IDB_KEY_TASKS, useTaskStore } from './stores/tasksStore.ts'
 
-	const data = ref<Task[]>([])
-
-	const fileHandler = ref<FileSystemFileHandle | null>(null)
-	const file = ref<File | null>(null)
+	const taskStore = useTaskStore()
 
 	const selectFile = async () => {
-		fileHandler.value = (await fileOpen({ mimeTypes: ['application/json'] })).handle ?? null
-
-		await set('file-handler', fileHandler.value)
-		loadData()
+		taskStore.selectFile(await fileOpen({ mimeTypes: [FILE_MIME_TYPE] }))
+		taskStore.startWatchingFile()
 	}
 
-	const loadData = async () => {
-		if (!fileHandler.value) {
-			console.warn('There is no file to load data from')
-			return
-		}
-
-		file.value = (await fileHandler.value?.getFile()) ?? null
-		if (!file.value) {
-			console.error('Error loading file')
-			return
-		}
-
-		try {
-			data.value = JSON.parse(await file.value?.text())
-		} catch (e) {
-			console.error('Error getting data from file: ', e)
-		}
+	const clearData = async () => {
+		await set(IDB_KEY_FILE, undefined)
+		await set(IDB_KEY_TASKS, undefined)
+		await taskStore.removeFile()
 	}
-
-	const createTask = async (task: Task) => {
-		data.value.push(task)
-		await saveToFile()
-	}
-
-	const removeFileHandle = async () => {
-		fileHandler.value = null
-		set('file-handler', null)
-	}
-
-	const deleteTask = async (id: string) => {
-		const index = data.value.findIndex((task) => task.uid === id)
-		if (index === -1) {
-			console.error(`Failed to find task of id ${id}`)
-			return
-		}
-
-		data.value.splice(index, 1)
-		await saveToFile()
-	}
-
-	const saveToFile = async () => {
-		if (!fileHandler.value) return
-
-		const blob = new Blob([JSON.stringify(data.value)], { type: 'application/json' })
-		await fileSave(blob, {}, fileHandler.value)
-	}
-
-	const fileWatcher = setInterval(async () => {
-		if (!fileHandler.value) return
-
-		await loadData()
-	}, 3000)
 
 	onMounted(async () => {
-		fileHandler.value = ((await get('file-handler')) as FileSystemFileHandle) ?? null
-		if (fileHandler.value) {
-			loadData()
+		await taskStore.loadDataFromIDB()
+
+		await taskStore.loadFileFromIDB()
+		if (taskStore.file) {
+			await taskStore.loadDataFromFile()
+			taskStore.startWatchingFile()
 		}
 	})
+
 	onUnmounted(() => {
-		clearInterval(fileWatcher)
+		taskStore.stopWatchingFile()
 	})
 </script>
 
@@ -86,17 +39,19 @@
 	<PageHeader />
 
 	<main class="px-8">
-		<FormTask @submit="createTask" />
+		<button @click="clearData" class="text-red-500 cursor-pointer">Blow up!</button>
+
+		<FormTask @submit="taskStore.addTask" />
 
 		<br />
 
 		<div class="flex flex-row gap-4">
 			<button @click.prevent="selectFile">Select file</button>
-			{{ file?.name ?? '' }}
-			<button @click.prevent="removeFileHandle">Remove File</button>
+			{{ taskStore.file?.name ?? '' }}
+			<button @click.prevent="taskStore.removeFile">Remove File</button>
 		</div>
 
-		<TaskItem v-for="task in data" :key="task.uid" :task="task" @delete="deleteTask" />
+		<TaskItem v-for="task in taskStore.tasks" :key="task.uid" :task="task" />
 	</main>
 </template>
 

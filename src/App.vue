@@ -4,8 +4,9 @@
 	import { fileOpen, fileSave } from 'browser-fs-access'
 	import FormTask, { type Task } from '@/components/FormTask.vue'
 	import { get, set } from 'idb-keyval'
+	import TaskItem from './components/TaskItem.vue'
 
-	const data = ref<Task[]>([{ uid: '1', name: 'das' }])
+	const data = ref<Task[]>([])
 
 	const fileHandler = ref<FileSystemFileHandle | null>(null)
 	const file = ref<File | null>(null)
@@ -18,27 +19,27 @@
 	}
 
 	const loadData = async () => {
-		if (fileHandler.value) {
-			file.value = (await fileHandler.value?.getFile()) ?? null
-			if (!file.value) {
-				console.error('Error loading file')
-				return
-			}
+		if (!fileHandler.value) {
+			console.warn('There is no file to load data from')
+			return
+		}
 
-			try {
-				data.value = JSON.parse(await file.value?.text())
-			} catch (e) {
-				console.error('Error getting data from file: ', e)
-			}
+		file.value = (await fileHandler.value?.getFile()) ?? null
+		if (!file.value) {
+			console.error('Error loading file')
+			return
+		}
+
+		try {
+			data.value = JSON.parse(await file.value?.text())
+		} catch (e) {
+			console.error('Error getting data from file: ', e)
 		}
 	}
 
 	const createTask = async (task: Task) => {
-		const newData = data.value.concat([task])
-		const blob = new Blob([JSON.stringify(newData)], { type: 'application/json' })
-
-		await fileSave(blob, {}, fileHandler.value)
-		await loadData()
+		data.value.push(task)
+		await saveToFile()
 	}
 
 	const removeFileHandle = async () => {
@@ -46,7 +47,27 @@
 		set('file-handler', null)
 	}
 
+	const deleteTask = async (id: string) => {
+		const index = data.value.findIndex((task) => task.uid === id)
+		if (index === -1) {
+			console.error(`Failed to find task of id ${id}`)
+			return
+		}
+
+		data.value.splice(index, 1)
+		await saveToFile()
+	}
+
+	const saveToFile = async () => {
+		if (!fileHandler.value) return
+
+		const blob = new Blob([JSON.stringify(data.value)], { type: 'application/json' })
+		await fileSave(blob, {}, fileHandler.value)
+	}
+
 	const fileWatcher = setInterval(async () => {
+		if (!fileHandler.value) return
+
 		await loadData()
 	}, 3000)
 
@@ -75,9 +96,7 @@
 			<button @click.prevent="removeFileHandle">Remove File</button>
 		</div>
 
-		<article v-for="item in data" :key="item.uid">
-			{{ item.name }}
-		</article>
+		<TaskItem v-for="task in data" :key="task.uid" :task="task" @delete="deleteTask" />
 	</main>
 </template>
 

@@ -34,10 +34,13 @@
 </script>
 
 <template>
-	<div class="w-fit">
+	<div class="w-fit flex flex-row items-center gap-4">
 		<div class="h-30 relative select-none">
 			<img src="@/assets/computer.png" class="h-full cursor-pointer" @click="selectFile" />
-			<div class="absolute h-full w-[25%] top-[47%] right-[20%] overflow-clip">
+			<div
+				class="absolute h-full w-[25%] top-[47%] right-[20%] overflow-clip"
+				:class="!isFilePresent ? 'pointer-events-none' : ''"
+			>
 				<Transition name="disk">
 					<img
 						v-if="isFilePresent"

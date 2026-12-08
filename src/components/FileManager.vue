@@ -36,12 +36,12 @@
 <template>
 	<div class="w-fit">
 		<div class="h-30 relative select-none">
-			<img src="#/computer.png" class="h-full cursor-pointer" @click="selectFile" />
+			<img src="@/assets/computer.png" class="h-full cursor-pointer" @click="selectFile" />
 			<div class="absolute h-full w-[25%] top-[47%] right-[20%] overflow-clip">
 				<Transition name="disk">
 					<img
 						v-if="isFilePresent"
-						src="#/floppy-disk.png"
+						src="@/assets/floppy-disk.png"
 						class="w-full absolute right-0 -top-4 cursor-pointer"
 						@click.prevent="taskStore.removeFile"
 					/>

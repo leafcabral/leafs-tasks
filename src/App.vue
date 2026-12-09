@@ -6,6 +6,7 @@
 	import { IDB_KEY_FILE, IDB_KEY_TASKS, useTaskStore } from './stores/tasksStore.ts'
 	import FileManager from './components/FileManager.vue'
 	import type { Task } from './models/task.model.ts'
+	import BaseWindow from './components/BaseWindow.vue'
 
 	const taskStore = useTaskStore()
 	const formVisible = ref(false)
@@ -33,7 +34,7 @@
 
 			<div class="*:cursor-pointer *:hover:border-b *:h-6 flex flex-col items-start font-mono">
 				<button @click="clearData" class="text-red-500">&gt; Blow up!</button>
-				<button @click="formVisible = !formVisible">&gt; Create new task</button>
+				<button @click="formVisible = true">&gt; Create new task</button>
 			</div>
 		</section>
 
@@ -43,16 +44,9 @@
 			<TaskItem v-for="task in taskStore.tasks" :key="task.id" :task="task" />
 		</ul>
 
-		<FormTask v-show="formVisible" @submit="onFormSubmitted" class="fixed inset-0">
-			<template #before>
-				<button
-					class="font-mono w-full text-start cursor-pointer"
-					@click="formVisible = !formVisible"
-				>
-					X Close
-				</button>
-			</template>
-		</FormTask>
+		<BaseWindow title="Create Task" :visible="formVisible" @close="formVisible = false">
+			<FormTask @submit="onFormSubmitted"> </FormTask>
+		</BaseWindow>
 	</main>
 </template>
 

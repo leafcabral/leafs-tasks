@@ -13,16 +13,25 @@
 		taskStore.tasks.toSorted((a, b) => {
 			const abCompare = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1)
 
-			if (!a.date || !b.date) return -1
-			const byDate = abCompare(a.date, b.date) * (reverseSort.value ? -1 : 1)
+			if (sortBy.value === 'date') {
+				if (!a.date || !b.date) return -1
+				const byDate = abCompare(a.date, b.date) * (reverseSort.value ? -1 : 1)
 
-			if (!a.time || !b.time) return byDate
-			const byTime = abCompare(a.time, b.time) * (reverseSort.value ? -1 : 1)
+				if (!a.time || !b.time) return byDate
+				const byTime = abCompare(a.time, b.time) * (reverseSort.value ? -1 : 1)
 
-			return byDate || byTime
+				return byDate || byTime
+			} else if (sortBy.value === 'name') {
+				const byName = abCompare(a.name, b.name)
+				if (!a.description || !b.description) return byName
+				return byName || abCompare(a.description, b.description)
+			} else {
+				return 0
+			}
 		}),
 	)
 	const reverseSort = ref(false)
+	const sortBy = ref<'name' | 'date'>('date')
 	const formVisible = ref(false)
 
 	const clearData = async () => {
@@ -54,10 +63,25 @@
 
 		<FileManager />
 
-		<label for="reverseSort">
-			<input type="checkbox" v-model="reverseSort" name="reverseSort" />
-			Reverse sort
-		</label>
+		<div class="flex flex-row gap-8">
+			<label for="reverseSort">
+				<input type="checkbox" v-model="reverseSort" name="reverseSort" />
+				Reverse sort
+			</label>
+
+			<fieldset>
+				<legend>Sort by:</legend>
+
+				<label for="nameSort">
+					<input type="radio" v-model="sortBy" value="name" name="nameSort" />
+					Name and description
+				</label>
+				<label for="dateSort">
+					<input type="radio" v-model="sortBy" value="date" name="dateSort" />
+					Date and time
+				</label>
+			</fieldset>
+		</div>
 
 		<ul class="flex flex-col">
 			<TaskItem v-for="task in filteredTasks" :key="task.id" :task="task" />

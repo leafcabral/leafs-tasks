@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { onMounted, ref } from 'vue'
+	import { computed, onMounted, ref } from 'vue'
 	import FormTask from '@/components/FormTask.vue'
 	import { set } from 'idb-keyval'
 	import TaskItem from './components/TaskItem.vue'
@@ -9,6 +9,20 @@
 	import BaseWindow from './components/BaseWindow.vue'
 
 	const taskStore = useTaskStore()
+	const filteredTasks = computed(() =>
+		taskStore.tasks.toSorted((a, b) => {
+			const abCompare = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1)
+
+			if (!a.date || !b.date) return -1
+			const byDate = abCompare(a.date, b.date) * (reverseSort.value ? -1 : 1)
+
+			if (!a.time || !b.time) return byDate
+			const byTime = abCompare(a.time, b.time) * (reverseSort.value ? -1 : 1)
+
+			return byDate || byTime
+		}),
+	)
+	const reverseSort = ref(false)
 	const formVisible = ref(false)
 
 	const clearData = async () => {
@@ -40,8 +54,13 @@
 
 		<FileManager />
 
+		<label for="reverseSort">
+			<input type="checkbox" v-model="reverseSort" name="reverseSort" />
+			Reverse sort
+		</label>
+
 		<ul class="flex flex-col">
-			<TaskItem v-for="task in taskStore.tasks" :key="task.id" :task="task" />
+			<TaskItem v-for="task in filteredTasks" :key="task.id" :task="task" />
 		</ul>
 
 		<BaseWindow title="Create Task" :visible="formVisible" @close="formVisible = false">

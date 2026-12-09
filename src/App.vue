@@ -65,7 +65,7 @@
 
 		<div class="flex flex-row gap-8">
 			<label for="reverseSort">
-				<input type="checkbox" v-model="reverseSort" name="reverseSort" />
+				<input type="checkbox" v-model="reverseSort" id="reverseSort" />
 				Reverse sort
 			</label>
 
@@ -73,11 +73,11 @@
 				<legend>Sort by:</legend>
 
 				<label for="nameSort">
-					<input type="radio" v-model="sortBy" value="name" name="nameSort" />
+					<input type="radio" v-model="sortBy" value="name" id="nameSort" />
 					Name and description
 				</label>
 				<label for="dateSort">
-					<input type="radio" v-model="sortBy" value="date" name="dateSort" />
+					<input type="radio" v-model="sortBy" value="date" id="dateSort" />
 					Date and time
 				</label>
 			</fieldset>

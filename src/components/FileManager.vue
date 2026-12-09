@@ -71,6 +71,8 @@
 			opacity v-bind('style.fade') ease v-bind('style.insert');
 	}
 
+	/* TODO: use translate */
+
 	.disk-enter-from,
 	.disk-leave-to {
 		top: v-bind('style.diskOffset');

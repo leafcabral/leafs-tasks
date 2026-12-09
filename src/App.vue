@@ -43,11 +43,7 @@
 			<TaskItem v-for="task in taskStore.tasks" :key="task.id" :task="task" />
 		</ul>
 
-		<FormTask
-			v-show="formVisible"
-			@submit="onFormSubmitted"
-			class="absolute inset-0 size-fit m-auto"
-		>
+		<FormTask v-show="formVisible" @submit="onFormSubmitted" class="fixed inset-0">
 			<template #before>
 				<button
 					class="font-mono w-full text-start cursor-pointer"

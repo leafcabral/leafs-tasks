@@ -8,18 +8,54 @@
 	}>()
 
 	const task = ref<Task>(newTask())
+	const form = useTemplateRef('form')
 	const resetButton = useTemplateRef('resetButton')
+	const position = ref({ x: 0, y: 0 })
 
 	const addTask = () => {
 		emit('submit', task.value)
 		resetButton.value?.click()
 	}
+
+	const startFollow = (event: PointerEvent) => {
+		if (!form.value) return
+
+		form.value.setPointerCapture(event.pointerId)
+
+		// diff from TopLeft pos to click pos
+		// subtracting delta from pointer pos will make it static in relation to the window
+		const delta = {
+			x: event.clientX - position.value.x,
+			y: event.clientY - position.value.y,
+		}
+		form.value.onpointermove = (event: PointerEvent) => {
+			if (event.buttons !== 1) {
+				return
+			}
+
+			position.value = {
+				x: event.clientX - delta.x,
+				y: event.clientY - delta.y,
+			}
+		}
+	}
+
+	const stopFollow = () => {
+		if (!form.value) return
+
+		form.value.onpointermove = null
+	}
 </script>
 
 <template>
 	<form
+		ref="form"
 		@submit.prevent="addTask"
-		class="w-fit flex flex-col gap-4 border-4 bg-white border-black items-center p-4 *:w-50"
+		@pointerdown.left.self="startFollow"
+		@pointerup="stopFollow"
+		@pointercancel="stopFollow"
+		:style="{ transform: `translate(${position.x}px, ${position.y}px)` }"
+		class="size-fit flex flex-col gap-4 border-4 bg-white border-black items-center p-4 *:w-50"
 	>
 		<slot name="before"></slot>
 

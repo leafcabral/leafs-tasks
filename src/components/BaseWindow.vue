@@ -61,7 +61,7 @@
 	<Transition name="window">
 		<div
 			ref="window"
-			v-if="visible"
+			v-show="visible"
 			@pointerdown.left.self="startFollow"
 			@pointerup="stopFollow"
 			@pointercancel="stopFollow"

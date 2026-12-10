@@ -33,6 +33,7 @@
 	const reverseSort = ref(false)
 	const sortBy = ref<'name' | 'date'>('date')
 	const formVisible = ref(false)
+	const selectedTask = ref<Task>()
 
 	const clearData = async () => {
 		await set(IDB_KEY_FILE, undefined)
@@ -41,8 +42,23 @@
 	}
 
 	const onFormSubmitted = (task: Task) => {
-		taskStore.addTask(task)
+		if (selectedTask.value) {
+			taskStore.updateTask(task)
+		} else {
+			taskStore.addTask(task)
+		}
 		formVisible.value = false
+		selectedTask.value = undefined
+	}
+
+	const openNewTask = () => {
+		selectedTask.value = undefined
+		formVisible.value = true
+	}
+
+	const openTask = (task: Task) => {
+		selectedTask.value = task
+		formVisible.value = true
 	}
 
 	onMounted(async () => {
@@ -57,7 +73,7 @@
 
 			<div class="*:cursor-pointer *:hover:border-b *:h-6 flex flex-col items-start font-mono">
 				<button @click="clearData" class="text-red-500">&gt; Blow up!</button>
-				<button @click="formVisible = true">&gt; Create new task</button>
+				<button @click="openNewTask">&gt; Create new task</button>
 			</div>
 		</section>
 
@@ -84,11 +100,21 @@
 		</div>
 
 		<ul class="flex flex-col">
-			<TaskItem v-for="task in filteredTasks" :key="task.id" :task="task" />
+			<TaskItem
+				v-for="task in filteredTasks"
+				:key="task.id"
+				:task="task"
+				class="cursor-pointer"
+				@click="openTask(task)"
+			/>
 		</ul>
 
-		<BaseWindow title="Create Task" :visible="formVisible" @close="formVisible = false">
-			<FormTask @submit="onFormSubmitted"> </FormTask>
+		<BaseWindow
+			:title="selectedTask ? 'Edit Task' : 'Create Task'"
+			:visible="formVisible"
+			@close="formVisible = false"
+		>
+			<FormTask @submit="onFormSubmitted" :task="selectedTask" />
 		</BaseWindow>
 	</main>
 </template>

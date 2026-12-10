@@ -1,7 +1,11 @@
 <script setup lang="ts">
 	import { newTask, type Task } from '@/models/task.model'
-	import { ref, useTemplateRef } from 'vue'
+	import { ref, useTemplateRef, watch } from 'vue'
 	import BaseInput from './BaseInput.vue'
+
+	const props = defineProps<{
+		task?: Task
+	}>()
 
 	const emit = defineEmits<{
 		submit: [Task]
@@ -15,6 +19,18 @@
 		emit('submit', task.value)
 		resetButton.value?.click()
 	}
+
+	watch(
+		() => props.task,
+		(value) => {
+			if (value) {
+				task.value = { ...value }
+			} else {
+				task.value = newTask()
+				resetButton.value?.click()
+			}
+		},
+	)
 </script>
 
 <template>
@@ -31,7 +47,9 @@
 		<BaseInput v-model="task.date" placeholder="Date" type="date" />
 		<BaseInput v-model="task.time" placeholder="Time" type="time" />
 
-		<button type="submit" class="bg-amber-400 w-40! px-4 text-black">Create Task</button>
+		<button type="submit" class="bg-amber-400 w-40! px-4 text-black">
+			{{ props.task ? 'Update' : 'Create' }} Task
+		</button>
 		<button type="reset" ref="resetButton">Clear</button>
 	</form>
 </template>

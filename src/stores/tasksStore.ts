@@ -67,12 +67,26 @@ export const useTaskStore = defineStore('tasks', () => {
 		await setIDB(IDB_KEY_TASKS, structuredClone(toRaw(tasks.value)))
 	}
 
+	const searchTask = (field: keyof Task, value: unknown) => {
+		return tasks.value.findIndex((task) => task[field] === value)
+	}
+
 	const addTask = (task: Task) => {
 		tasks.value.push(task)
 	}
 
+	const updateTask = (task: Task) => {
+		const index = searchTask('id', task.id)
+		if (index === -1) {
+			console.warn(`Failed to update task, not find id ${task.id}`)
+			return
+		}
+
+		tasks.value[index] = task
+	}
+
 	const deleteTask = (id: string) => {
-		const index = tasks.value.findIndex((task) => task.id === id)
+		const index = searchTask('id', id)
 		if (index === -1) {
 			console.warn(`Failed to find task of id ${id}`)
 			return
@@ -121,6 +135,7 @@ export const useTaskStore = defineStore('tasks', () => {
 		saveToFile,
 		saveToIDB,
 		addTask,
+		updateTask,
 		deleteTask,
 		startWatchingFile,
 		stopWatchingFile,

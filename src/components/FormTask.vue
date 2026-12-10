@@ -2,6 +2,8 @@
 	import { newTask, type Task } from '@/models/task.model'
 	import { ref, useTemplateRef, watch } from 'vue'
 	import BaseInput from './BaseInput.vue'
+	import BaseComboBox from './BaseComboBox.vue'
+	import { useTaskStore } from '@/stores/tasksStore.ts'
 
 	const props = defineProps<{
 		task?: Task
@@ -11,6 +13,7 @@
 		submit: [Task]
 	}>()
 
+	const taskStore = useTaskStore()
 	const task = ref<Task>(newTask())
 	const form = useTemplateRef('form')
 	const resetButton = useTemplateRef('resetButton')
@@ -37,7 +40,7 @@
 	<form
 		ref="form"
 		@submit.prevent="addTask"
-		class="size-fit flex flex-col gap-4 items-center p-4 *:w-50 *:[input]:text-black"
+		class="size-fit flex flex-col gap-4 items-center p-4 *:w-50 **:[input]:text-black"
 	>
 		<slot name="before"></slot>
 
@@ -46,6 +49,8 @@
 
 		<BaseInput v-model="task.date" placeholder="Date" type="date" />
 		<BaseInput v-model="task.time" placeholder="Time" type="time" />
+
+		<BaseComboBox v-model="task.list" placeholder="List" :items="taskStore.getLists()" />
 
 		<button type="submit" class="bg-amber-400 w-40! px-4 text-black">
 			{{ props.task ? 'Update' : 'Create' }} Task

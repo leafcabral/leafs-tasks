@@ -95,6 +95,8 @@ export const useTaskStore = defineStore('tasks', () => {
 		tasks.value.splice(index, 1)
 	}
 
+	const getLists = () => [...new Set(tasks.value.map((task) => task.list).filter((list) => list))]
+
 	const startWatchingFile = () => {
 		fileWatcherID.value = setInterval(async () => {
 			if (!fileHandler.value || !file.value) {
@@ -137,6 +139,7 @@ export const useTaskStore = defineStore('tasks', () => {
 		addTask,
 		updateTask,
 		deleteTask,
+		getLists,
 		startWatchingFile,
 		stopWatchingFile,
 	}

@@ -7,6 +7,7 @@ export type Task = {
 	description?: string
 	date?: DateString
 	time?: TimeString
+	list?: string
 }
 
 export const newTask = () =>

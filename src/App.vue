@@ -10,30 +10,47 @@
 
 	const taskStore = useTaskStore()
 	const filteredTasks = computed(() =>
-		taskStore.tasks.toSorted((a, b) => {
-			const abCompare = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1)
+		taskStore.tasks
+			.toSorted((a, b) => {
+				const abCompare = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1)
 
-			if (sortBy.value === 'date') {
-				if (!a.date || !b.date) return -1
-				const byDate = abCompare(a.date, b.date) * (reverseSort.value ? -1 : 1)
+				if (sortBy.value === 'date') {
+					if (!a.date || !b.date) return -1
+					const byDate = abCompare(a.date, b.date) * (reverseSort.value ? -1 : 1)
 
-				if (!a.time || !b.time) return byDate
-				const byTime = abCompare(a.time, b.time) * (reverseSort.value ? -1 : 1)
+					if (!a.time || !b.time) return byDate
+					const byTime = abCompare(a.time, b.time) * (reverseSort.value ? -1 : 1)
 
-				return byDate || byTime
-			} else if (sortBy.value === 'name') {
-				const byName = abCompare(a.name, b.name)
-				if (!a.description || !b.description) return byName
-				return byName || abCompare(a.description, b.description)
-			} else {
-				return 0
-			}
-		}),
+					return byDate || byTime
+				} else if (sortBy.value === 'name') {
+					const byName = abCompare(a.name, b.name)
+					if (!a.description || !b.description) return byName
+					return byName || abCompare(a.description, b.description)
+				} else {
+					return 0
+				}
+			})
+			.filter((task) => {
+				if (selectedList.value === task.list || selectedList.value === '*') {
+					return true
+				}
+
+				if (selectedList.value === 'Default') {
+					return !task.list
+				}
+
+				return false
+			}),
 	)
 	const reverseSort = ref(false)
 	const sortBy = ref<'name' | 'date'>('date')
 	const formVisible = ref(false)
 	const selectedTask = ref<Task>()
+	const selectedList = ref('*')
+
+	const lists = computed(() => {
+		return ['*', 'Default', ...taskStore.getLists()]
+	})
 
 	const clearData = async () => {
 		await set(IDB_KEY_FILE, undefined)
@@ -96,6 +113,21 @@
 					<input type="radio" v-model="sortBy" value="date" id="dateSort" />
 					Date and time
 				</label>
+			</fieldset>
+
+			<fieldset>
+				<legend>Lists</legend>
+				<div class="flex flex-row gap-2">
+					<button
+						v-for="(value, index) in lists"
+						:key="index"
+						class="bg-gray-100 border-2 px-1"
+						:class="selectedList === value ? 'bg-gray-300' : ''"
+						@click="selectedList = value as string"
+					>
+						{{ value }}
+					</button>
+				</div>
 			</fieldset>
 		</div>
 

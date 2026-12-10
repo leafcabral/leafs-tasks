@@ -40,6 +40,14 @@
 				}
 
 				return false
+			})
+			.filter((task) => {
+				let shallPass = true
+				if (filters.value.checked) shallPass &&= task.done
+				if (filters.value.date) shallPass &&= task.date !== undefined && task.date.length > 0
+				if (filters.value.time) shallPass &&= task.time !== undefined && task.time.length > 0
+
+				return shallPass
 			}),
 	)
 	const reverseSort = ref(false)
@@ -47,6 +55,11 @@
 	const formVisible = ref(false)
 	const selectedTask = ref<Task>()
 	const selectedList = ref('*')
+	const filters = ref({
+		checked: false,
+		date: false,
+		time: false,
+	})
 
 	const lists = computed(() => {
 		return ['*', 'Default', ...taskStore.getLists()]
@@ -97,11 +110,6 @@
 		<FileManager />
 
 		<div class="flex flex-row gap-8">
-			<label for="reverseSort">
-				<input type="checkbox" v-model="reverseSort" id="reverseSort" />
-				Reverse sort
-			</label>
-
 			<fieldset>
 				<legend>Sort by:</legend>
 
@@ -113,6 +121,35 @@
 					<input type="radio" v-model="sortBy" value="date" id="dateSort" />
 					Date and time
 				</label>
+
+				<br />
+				<label for="reverseSort">
+					<input type="checkbox" v-model="reverseSort" id="reverseSort" />
+					Reverse sort
+				</label>
+			</fieldset>
+
+			<fieldset class="flex flex-col">
+				<legend>Filter:</legend>
+
+				<template
+					v-for="filter in <{ id: string; value: keyof typeof filters; label: string }[]>[
+						{ id: 'filterChecked', value: 'checked', label: 'Checked' },
+						{ id: 'filterDate', value: 'date', label: 'Has date' },
+						{ id: 'filterTime', value: 'time', label: 'Has time' },
+					]"
+					:key="filter.id"
+				>
+					<label :for="filter.id">
+						<input
+							type="checkbox"
+							v-model="filters[filter.value]"
+							:value="filter.value"
+							:id="filter.id"
+						/>
+						{{ filter.label }}
+					</label>
+				</template>
 			</fieldset>
 
 			<fieldset>

@@ -22,6 +22,10 @@
 		<p class="max-w-[20ch] whitespace-nowrap overflow-hidden text-ellipsis" v-if="task.description">
 			{{ task.description }}
 		</p>
-		<p v-if="task.date">({{ task.date }} - {{ task.time }})</p>
+
+		<div class="*:text-sm">
+			<p v-if="task.date && task.time">({{ task.date }} - {{ task.time }})</p>
+			<p v-else-if="task.date">({{ task.date }})</p>
+		</div>
 	</article>
 </template>

@@ -9,11 +9,14 @@
 	const taskStore = useTaskStore()
 
 	const deleteTask = () => taskStore.deleteTask(props.task.id)
+	const updateStatus = (event: Event) =>
+		taskStore.changeStatus(props.task.id, (event!.target as HTMLInputElement).checked)
 </script>
 
 <template>
 	<article class="w-fit flex flex-row gap-4 items-baseline">
 		<button class="font-mono text-xs select-none" @click="deleteTask">del</button>
+		<input type="checkbox" @click.stop="updateStatus" :checked="task.done" />
 
 		<h1 class="font-medium">{{ task.name }}</h1>
 		<p class="max-w-[20ch] whitespace-nowrap overflow-hidden text-ellipsis" v-if="task.description">

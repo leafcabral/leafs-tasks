@@ -1,4 +1,4 @@
-import type { Task } from '@/models/task.model'
+import type { DateTimeString, Task } from '@/models/task.model'
 import { fileSave, type FileWithHandle } from 'browser-fs-access'
 import { get as getIDB, set as setIDB } from 'idb-keyval'
 import { defineStore } from 'pinia'
@@ -85,6 +85,17 @@ export const useTaskStore = defineStore('tasks', () => {
 		tasks.value[index] = task
 	}
 
+	const changeStatus = (id: string, done: boolean) => {
+		const index = searchTask('id', id)
+		if (index === -1) {
+			console.warn(`Failed to update task status, not find id ${id}`)
+			return
+		}
+
+		tasks.value[index]!.done = done
+		tasks.value[index]!.doneDate = done ? (new Date().toISOString() as DateTimeString) : undefined
+	}
+
 	const deleteTask = (id: string) => {
 		const index = searchTask('id', id)
 		if (index === -1) {
@@ -138,6 +149,7 @@ export const useTaskStore = defineStore('tasks', () => {
 		saveToIDB,
 		addTask,
 		updateTask,
+		changeStatus,
 		deleteTask,
 		getLists,
 		startWatchingFile,

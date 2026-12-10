@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { ref, useTemplateRef } from 'vue'
+	import { nextTick, ref, useTemplateRef, watch } from 'vue'
 
 	defineProps<{
 		title?: string
@@ -15,11 +15,22 @@
 	const isFollowing = ref(false)
 	const position = ref({ x: 0, y: 0 })
 
+	let wasMinimized = false
+
 	const operations = [
+		{
+			label: '-',
+			onclick: () => {
+				visible.value = false
+				wasMinimized = true
+				emit('close')
+			},
+		},
 		{
 			label: 'X',
 			onclick: () => {
 				visible.value = false
+				wasMinimized = false
 				emit('close')
 			},
 		},
@@ -55,6 +66,16 @@
 		isFollowing.value = false
 		window.value.onpointermove = null
 	}
+
+	watch(visible, async (value) => {
+		if (value && !wasMinimized) {
+			await nextTick()
+			position.value = {
+				x: (innerWidth - window.value!.clientWidth) / 2,
+				y: (innerHeight - window.value!.clientHeight) / 2,
+			}
+		}
+	})
 </script>
 
 <template>
@@ -78,7 +99,7 @@
 			>
 				<h1 class="w-fit pointer-events-none justify-self-start">{{ title }}</h1>
 
-				<div class="flex flex-row w-fit">
+				<div class="flex flex-row w-fit gap-2">
 					<button
 						v-for="operation in operations"
 						:key="operation.label"

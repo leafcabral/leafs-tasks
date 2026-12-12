@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import type { Task } from '@/models/task.model'
 	import { useTaskStore } from '@/stores/tasksStore'
 	import { computed, ref } from 'vue'
 
@@ -43,6 +44,39 @@
 			selectedTab.value = selectedValue
 		}
 	}
+
+	const abCompare = (a: Task[keyof Task], b: Task[keyof Task]) =>
+		!a || !b ? 0 : a === b ? 0 : a < b ? -1 : 1
+	const sortFunc = (a: Task, b: Task) => {
+		const currentSort = sortBy.value
+		const fields: [keyof Task, keyof Task] =
+			currentSort === 'date' ? ['date', 'time'] : ['name', 'description']
+
+		const firstField = [a[fields[0]], b[fields[0]]]
+		if (firstField.filter((i) => !i).length) return -1
+		const byFirstParam = abCompare(firstField[0], firstField[1])
+
+		const secondField = [a[fields[1]], b[fields[1]]]
+		if (firstField.filter((i) => !i).length) return byFirstParam
+		const bySecondParam = abCompare(secondField[0], secondField[1])
+
+		return byFirstParam || bySecondParam
+	}
+
+	const filterFunc = (task: Task) => {
+		const currentList = selectedList.value
+		const currentFilter = selectedFilter.value
+
+		const list = currentList === '*' || currentList === task.list
+		let filter = true
+		if (currentFilter.checked) filter &&= task.done
+		if (currentFilter.date) filter &&= !!task.date
+		if (currentFilter.time) filter &&= !!task.time
+
+		return list && filter
+	}
+
+	defineExpose({ sortFunc, filterFunc, sortReversed })
 </script>
 
 <template>

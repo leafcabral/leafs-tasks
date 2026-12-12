@@ -34,7 +34,7 @@
 	}
 
 	#screen {
-		@apply bg-cyan-950/50 text-green-400 px-4 py-3 ring-3 ring-inset ring-yellow-100/50;
+		@apply bg-cyan-950/50 text-green-400 accent-green-400 px-4 py-3 ring-3 ring-inset ring-yellow-100/50 selection:bg-green-400 selection:text-black;
 	}
 
 	#computer {

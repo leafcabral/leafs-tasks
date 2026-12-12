@@ -13,7 +13,9 @@
 </script>
 
 <template>
-	<TaskOptions />
+	<div class="ml-6">
+		<TaskOptions />
+	</div>
 	<ul class="flex flex-col">
 		<TaskItem v-for="task in tasks" :key="task.id" :task="task" class="cursor-pointer" />
 		<!-- @click="openTask(task)" -->

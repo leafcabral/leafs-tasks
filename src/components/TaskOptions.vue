@@ -84,7 +84,7 @@
 		<template v-for="(v, idx) in tabs" :key="idx">
 			<label :for="v" class="capitalize">
 				<input type="radio" :value="v" :id="v" @click="onclickTab" />
-				<span :class="selectedTab === v ? 'bg-green-500 text-black' : ''">{{ v }}</span>
+				<span :class="selectedTab === v ? 'bg-green text-black' : ''">{{ v }}</span>
 			</label>
 		</template>
 	</fieldset>

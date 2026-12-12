@@ -3,7 +3,8 @@
 		<div class="absolute inset-0 size-full -z-1" id="window-background"></div>
 		<div class="size-full flex flex-col xl:flex-row items-center gap-4 *:bg-black *:*:size-full">
 			<div class="w-full h-full">
-				<div id="screen">
+				<div class="relative" id="screen">
+					<div class="absolute h-12 w-100 bg-computer/60 top-full center-x -z-1"></div>
 					<slot name="screen"></slot>
 				</div>
 			</div>
@@ -30,14 +31,15 @@
 
 	#screen,
 	#computer {
-		@apply border-8 [border-style:outset] border-yellow-100;
+		@apply border-12 border-outset border-computer;
 	}
 
+	/* 05334580 */
 	#screen {
-		@apply bg-cyan-950/50 text-green-400 accent-green-400 px-4 py-3 ring-3 ring-inset ring-yellow-100/50 selection:bg-green-400 selection:text-black;
+		@apply bg-screenmix text-green accent-green px-4 py-3 ring-3 ring-inset ring-computer/50 selection:bg-green selection:text-black;
 	}
 
 	#computer {
-		@apply bg-yellow-100/80;
+		@apply bg-computer/80;
 	}
 </style>

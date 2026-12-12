@@ -87,8 +87,7 @@
 			@pointerup="stopFollow"
 			@pointercancel="stopFollow"
 			:style="{ translate: `${position.x}px ${position.y}px` }"
-			style="border-style: outset !important"
-			class="fixed inset-0 size-fit border-4 bg-gray-200 border-gray-50 items-center px-4 py-3"
+			class="fixed inset-0 size-fit border-4 bg-gray-200 border-outset border-gray-50 items-center px-4 py-3"
 			:class="isFollowing ? 'select-none' : 'select-auto'"
 		>
 			<header
@@ -103,7 +102,7 @@
 					<button
 						v-for="operation in operations"
 						:key="operation.label"
-						class="font-mono cursor-pointer leading-0 text-center size-6! border-4 [border-style:outset]! border-gray-100 hover:bg-black/10 focus-within:[border-style:inset]!"
+						class="font-mono cursor-pointer leading-0 text-center size-6! border-4 border-outset! border-gray-100 hover:bg-black/10 focus-within:border-inset!"
 						@click="operation.onclick"
 						@pointerout="(e) => e.currentTarget!.blur()"
 					>
@@ -112,7 +111,7 @@
 				</div>
 			</header>
 
-			<div class="border-4 bg-black text-white" style="border-style: inset !important">
+			<div class="border-4 border-inset bg-black text-white">
 				<slot></slot>
 			</div>
 		</div>

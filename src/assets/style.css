@@ -1,1 +1,28 @@
 @import 'tailwindcss';
+
+@theme {
+	--color-computer: var(--color-yellow-100);
+	--color-green: var(--color-green-500);
+	--color-screen: var(--color-cyan-950);
+	--color-screenmix: color-mix(in oklab, var(--color-screen) 60%, black);
+}
+
+@utility border-inset {
+	border-style: inset;
+}
+
+@utility border-outset {
+	border-style: outset;
+}
+
+@utility center-x {
+	@apply left-1/2 -translate-x-1/2;
+}
+
+@utility center-y {
+	@apply top-1/2 -translate-y-1/2;
+}
+
+@utility center {
+	@apply center-x center-y;
+}

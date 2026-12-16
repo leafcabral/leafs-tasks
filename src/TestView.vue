@@ -2,12 +2,13 @@
 	import { ref } from 'vue'
 	import ComputerOnOff from './components/ComputerOnOff.vue'
 	import ComputerToggle from './components/ComputerToggle.vue'
-	import FileManager from './components/FileManager.vue'
 	import ScreenCommands from './components/ScreenCommands.vue'
 	import ScreenWrapper from './components/ScreenWrapper.vue'
 	import TaskView from './components/TaskView.vue'
+	import FileManager from './components/FileManager.vue'
 
 	const computerOn = ref<boolean>()
+	computerOn.value = true
 </script>
 
 <template>
@@ -29,15 +30,23 @@
 		</template>
 
 		<template #computer>
-			<section class="flex flex-col gap-2 p-4">
+			<section class="flex flex-col gap-2 p-4" style="font-family: cursive">
 				<ComputerOnOff class="ml-auto" v-model="computerOn" />
+
+				<hr />
 
 				<label for="idb-enabled" class="select-none flex gap-2">
 					<ComputerToggle id="idb-enabled" :enabled="computerOn" />
 					<span>IDB Enabled</span>
 				</label>
 
-				<FileManager class="flex-col!" />
+				<hr />
+
+				<label for="file-enabled" class="select-none flex gap-2">
+					<ComputerToggle id="file-enabled" :enabled="computerOn" />
+					<span>File Sync Enabled</span>
+				</label>
+				<FileManager />
 			</section>
 		</template>
 	</ScreenWrapper>

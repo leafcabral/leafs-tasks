@@ -4,7 +4,7 @@
 	import { set } from 'idb-keyval'
 	import TaskItem from './components/TaskItem.vue'
 	import { IDB_KEY_FILE, IDB_KEY_TASKS, useTaskStore } from './stores/tasksStore.ts'
-	import FileManager from './components/FileManager.vue'
+	import FileManager from './components/FileManagerOld.vue'
 	import type { Task } from './models/task.model.ts'
 	import BaseWindow from './components/BaseWindow.vue'
 

@@ -1,10 +1,17 @@
+<script setup lang="ts">
+	defineProps<{
+		computerOn?: boolean
+	}>()
+</script>
+
 <template>
 	<div class="h-screen w-screen p-8 overflow-clip" id="window-wrapper">
 		<div class="absolute inset-0 size-full -z-1" id="window-background"></div>
 		<div class="size-full flex flex-col xl:flex-row items-center gap-4 *:bg-black *:*:size-full">
-			<div class="w-full h-full">
-				<div class="relative" id="screen">
-					<div class="absolute h-12 w-100 bg-computer/60 top-full center-x -z-1"></div>
+			<div class="w-full h-full relative">
+				<div class="absolute h-12! w-100! bg-computer/60 top-full center-x -z-1"></div>
+
+				<div id="screen" :class="!computerOn ? 'bg-black!' : ''">
 					<slot name="screen"></slot>
 				</div>
 			</div>
@@ -37,6 +44,7 @@
 	/* 05334580 */
 	#screen {
 		@apply bg-screenmix text-green accent-green px-4 py-3 ring-3 ring-inset ring-computer/50 selection:bg-green selection:text-black;
+		transition: background 500ms ease;
 	}
 
 	#computer {

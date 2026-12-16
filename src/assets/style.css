@@ -3,6 +3,7 @@
 @theme {
 	--color-computer: var(--color-yellow-100);
 	--color-green: var(--color-green-500);
+	--color-red: var(--color-red-400);
 	--color-screen: var(--color-cyan-950);
 	--color-screenmix: color-mix(in oklab, var(--color-screen) 60%, black);
 }

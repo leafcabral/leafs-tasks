@@ -3,6 +3,7 @@
 
 	defineProps<{
 		id: string
+		enabled?: boolean
 	}>()
 
 	const checked = defineModel<boolean>()
@@ -17,7 +18,10 @@
 	>
 		<div
 			class="h-full aspect-square scale-120 rounded-full bg-computer border-3 border-outset ring-1 ring-black transition-all duration-300 absolute"
-			:class="checked ? 'border-green translate-x-5/4' : 'border-red-400'"
+			:class="[
+				checked ? 'border-green translate-x-5/4' : 'border-red',
+				!enabled ? 'border-gray-500! bg-computer/60' : '',
+			]"
 		></div>
 	</BaseToggle>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-	defineProps<{
-		computerOn?: boolean
-	}>()
+	import { useComputer } from '@/stores/computerStore'
+
+	const computerStore = useComputer()
 </script>
 
 <template>
@@ -11,7 +11,7 @@
 			<div class="w-full h-full relative">
 				<div class="absolute h-12! w-100! bg-computer/60 top-full center-x -z-1"></div>
 
-				<div id="screen" :class="!computerOn ? 'bg-black!' : ''">
+				<div id="screen" :class="!computerStore.isOn ? 'bg-black!' : ''">
 					<slot name="screen"></slot>
 				</div>
 			</div>

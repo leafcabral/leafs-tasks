@@ -1,11 +1,12 @@
 <script setup lang="ts">
+	import { useComputer } from '@/stores/computerStore.ts'
 	import BaseToggle from './BaseToggle.vue'
 
 	defineProps<{
 		id: string
-		enabled?: boolean
 	}>()
 
+	const computerStore = useComputer()
 	const checked = defineModel<boolean>()
 </script>
 
@@ -20,7 +21,7 @@
 			class="h-full aspect-square scale-120 rounded-full bg-computer border-3 border-outset ring-1 ring-black transition-all duration-300 absolute"
 			:class="[
 				checked ? 'border-green translate-x-5/4' : 'border-red',
-				!enabled ? 'border-gray-500! bg-computer/60' : '',
+				!computerStore.isOn ? 'border-gray-500! bg-computer/60' : '',
 			]"
 		></div>
 	</BaseToggle>

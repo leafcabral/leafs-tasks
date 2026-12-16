@@ -1,33 +1,25 @@
 <script setup lang="ts">
-	import { FILE_MIME_TYPE, useTaskStore } from '@/stores/tasksStore'
-	import { fileOpen } from 'browser-fs-access'
-	import { computed, onMounted, onUnmounted } from 'vue'
+	import { useComputer } from '@/stores/computerStore'
+	import { onMounted, onUnmounted } from 'vue'
 
-	const taskStore = useTaskStore()
-	const isFilePresent = computed(() => !!taskStore.file)
+	const computerStore = useComputer()
 
 	const style = {
 		diskOffset: '0.75rem',
 		insert: '0.5s',
 		fade: '0.2s',
 	}
-
-	const selectFile = async () => {
-		taskStore.selectFile(await fileOpen({ mimeTypes: [FILE_MIME_TYPE] }))
-		taskStore.startWatchingFile()
-	}
+	const diskButtons = [
+		{ onclick: computerStore.selectFile, label: '⏶' },
+		{ onclick: computerStore.removeFile, label: '⏷' },
+	]
 
 	onMounted(async () => {
-		await taskStore.loadFileFromIDB()
-
-		if (taskStore.file) {
-			await taskStore.loadDataFromFile()
-			taskStore.startWatchingFile()
-		}
+		await computerStore.onMounted()
 	})
 
 	onUnmounted(() => {
-		taskStore.stopWatchingFile()
+		computerStore.onUnmounted()
 	})
 </script>
 
@@ -36,11 +28,13 @@
 		<div
 			style="box-shadow: inset 1px 1px 3px rgb(0 0 0 / 0.6)"
 			class="h-fit w-full px-3 py-1 bg-blue-200 overflow-clip border-2 border-black"
-			:class="!taskStore.file ? 'brightness-70' : ''"
+			:class="
+				!computerStore.isFilePresent || !computerStore.isOn ? 'brightness-70 text-gray-500' : ''
+			"
 			id="sign"
 		>
 			<p id="textsign">
-				{{ taskStore.file?.name ?? 'No file inserted' }}
+				{{ computerStore.fileNameLabel }}
 				<!-- Lorem ipsum dolor sit amet consectetur, adipisicing elit. Molestiae enim quibusdam rem, sapiente repellendus deleniti saepe, adipisci ipsa odio quisquam incidunt ullam in quis natus quo praesentium, architecto dolorum doloremque. -->
 			</p>
 		</div>
@@ -48,10 +42,7 @@
 		<div class="w-full px-3 py-1 bg-black/10 flex items-center justify-between">
 			<div class="flex flex-row gap-4 select-none">
 				<button
-					v-for="(v, idx) in [
-						{ onclick: selectFile, label: '&#9206;' },
-						{ onclick: taskStore.removeFile, label: '&#9207;' },
-					]"
+					v-for="(v, idx) in diskButtons"
 					:key="idx"
 					@click="v.onclick"
 					class="cursor-pointer rounded p-1 underline active:bg-black/10 size-6 leading-none"
@@ -63,15 +54,15 @@
 			<div style="box-shadow: inset 2px 2px 3px" class="w-16 h-2 bg-black/20 relative">
 				<div
 					class="absolute flex flex-col items-center h-fit w-full overflow-clip select-none"
-					:class="!isFilePresent ? 'pointer-events-none' : ''"
+					:class="!computerStore.isFilePresent ? 'pointer-events-none' : ''"
 				>
 					<Transition name="disk">
 						<img
-							v-if="isFilePresent"
+							v-if="computerStore.isFilePresent"
 							src="@/assets/floppy-disk.png"
 							class="absolute w-15 cursor-pointer"
 							:style="{ top: `-${style.diskOffset}` }"
-							@click.prevent="taskStore.removeFile"
+							@click.prevent="computerStore.removeFile"
 						/>
 					</Transition>
 

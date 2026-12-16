@@ -1,21 +1,20 @@
 <script setup lang="ts">
-	import { ref } from 'vue'
 	import ComputerOnOff from './components/ComputerOnOff.vue'
 	import ComputerToggle from './components/ComputerToggle.vue'
 	import ScreenCommands from './components/ScreenCommands.vue'
 	import ScreenWrapper from './components/ScreenWrapper.vue'
 	import TaskView from './components/TaskView.vue'
 	import FileManager from './components/FileManager.vue'
+	import { useComputer } from './stores/computerStore.ts'
 
-	const computerOn = ref<boolean>()
-	computerOn.value = true
+	const computerStore = useComputer()
 </script>
 
 <template>
-	<ScreenWrapper :computer-on="computerOn">
+	<ScreenWrapper>
 		<template #screen>
 			<Transition name="computerOnOff">
-				<main class="flex flex-col gap-4" v-show="computerOn">
+				<main class="flex flex-col gap-4" v-show="computerStore.isOn">
 					<section class="font-mono">
 						<h3 class="font-bold">Actions</h3>
 						<ScreenCommands />
@@ -31,19 +30,19 @@
 
 		<template #computer>
 			<section class="flex flex-col gap-2 p-4" style="font-family: cursive">
-				<ComputerOnOff class="ml-auto" v-model="computerOn" />
+				<ComputerOnOff class="ml-auto" />
 
 				<hr />
 
 				<label for="idb-enabled" class="select-none flex gap-2">
-					<ComputerToggle id="idb-enabled" :enabled="computerOn" />
+					<ComputerToggle id="idb-enabled" />
 					<span>IDB Enabled</span>
 				</label>
 
 				<hr />
 
 				<label for="file-enabled" class="select-none flex gap-2">
-					<ComputerToggle id="file-enabled" :enabled="computerOn" />
+					<ComputerToggle id="file-enabled" />
 					<span>File Sync Enabled</span>
 				</label>
 				<FileManager />

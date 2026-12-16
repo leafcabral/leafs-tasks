@@ -1,0 +1,23 @@
+<script setup lang="ts">
+	import BaseToggle from './BaseToggle.vue'
+
+	defineProps<{
+		id: string
+	}>()
+
+	const checked = defineModel<boolean>()
+</script>
+
+<template>
+	<BaseToggle
+		:id="id"
+		v-model="checked"
+		class="block h-6 w-12 rounded-full bg-black/10 border-2 border-inset border-white/40 relative"
+		style="box-shadow: 1px 2px 1px inset rgb(0 0 0 / 0.8)"
+	>
+		<div
+			class="h-full aspect-square scale-120 rounded-full bg-computer border-3 border-outset ring-1 ring-black transition-all duration-300 absolute"
+			:class="checked ? 'border-green translate-x-5/4' : 'border-red-400'"
+		></div>
+	</BaseToggle>
+</template>

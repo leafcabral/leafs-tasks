@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import ComputerToggle from './components/ComputerToggle.vue'
+	import FileManager from './components/FileManager.vue'
 	import ScreenCommands from './components/ScreenCommands.vue'
 	import ScreenWrapper from './components/ScreenWrapper.vue'
 	import TaskView from './components/TaskView.vue'
@@ -21,7 +23,14 @@
 		</template>
 
 		<template #computer>
-			<p>computer</p>
+			<section class="flex flex-col gap-2 p-4">
+				<label for="idb-enabled" class="select-none flex gap-2">
+					<ComputerToggle id="idb-enabled" />
+					<span>IDB Enabled</span>
+				</label>
+
+				<FileManager class="flex-col!" />
+			</section>
 		</template>
 	</ScreenWrapper>
 </template>

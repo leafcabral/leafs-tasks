@@ -5,11 +5,7 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			component: () => import('@/OldView.vue'),
-		},
-		{
-			path: '/test',
-			component: () => import('@/TestView.vue'),
+			component: () => import('@/AppComputer.vue'),
 		},
 	],
 })

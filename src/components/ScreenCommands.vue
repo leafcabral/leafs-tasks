@@ -3,8 +3,12 @@
 
 	const commands = ref<{ label: string; onclick?: () => void; to?: string }[]>([
 		{ label: 'Go to old view', to: '/' },
-		{ label: 'Do nothing', onclick: () => alert('boo') },
+		{ label: 'Add task', onclick: () => emit('addTask') },
 	])
+
+	const emit = defineEmits<{
+		addTask: []
+	}>()
 </script>
 
 <template>

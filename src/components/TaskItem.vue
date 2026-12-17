@@ -15,7 +15,7 @@
 
 <template>
 	<article class="w-fit flex flex-row gap-4 items-baseline">
-		<button class="font-mono text-xs select-none" @click="deleteTask">del</button>
+		<button class="font-mono text-xs select-none" @click.prevent="deleteTask">del</button>
 		<input type="checkbox" @click.stop="updateStatus" :checked="task.done" />
 
 		<h1 class="font-medium">{{ task.name }}</h1>

@@ -6,6 +6,7 @@
 	import TaskView from './components/TaskView.vue'
 	import FileManager from './components/FileManager.vue'
 	import { useComputer } from './stores/computerStore.ts'
+	import BaseWindow from './components/BaseWindow.vue'
 
 	const computerStore = useComputer()
 </script>
@@ -14,7 +15,7 @@
 	<ScreenWrapper>
 		<template #screen>
 			<Transition name="computerOnOff">
-				<main class="flex flex-col gap-4" v-show="computerStore.isOn">
+				<main class="flex flex-col gap-4 overflow-clip" v-show="computerStore.isOn">
 					<section class="font-mono">
 						<h3 class="font-bold">Actions</h3>
 						<ScreenCommands />
@@ -24,6 +25,14 @@
 						<h3 class="font-bold">Tasks</h3>
 						<TaskView />
 					</section>
+
+					<BaseWindow visible title="Test">
+						<p class="w-100 p-2">
+							Lorem ipsum dolor sit amet, consectetur adipisicing elit. Odit perferendis praesentium
+							amet aliquid, quia deleniti, dolore ducimus perspiciatis quae, quasi quidem! Eius aut
+							tenetur aspernatur? Obcaecati possimus dicta commodi maxime!
+						</p>
+					</BaseWindow>
 				</main>
 			</Transition>
 		</template>

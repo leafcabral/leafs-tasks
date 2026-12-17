@@ -87,11 +87,11 @@
 			@pointerup="stopFollow"
 			@pointercancel="stopFollow"
 			:style="{ translate: `${position.x}px ${position.y}px` }"
-			class="fixed inset-0 size-fit border-4 bg-gray-200 border-outset border-gray-50 items-center px-4 py-3"
+			class="absolute size-fit border-4 bg-gray-200 border-outset border-gray-50 items-center px-4 py-3"
 			:class="isFollowing ? 'select-none' : 'select-auto'"
 		>
 			<header
-				class="flex flex-row justify-between gap-8 mb-2"
+				class="flex flex-row justify-between gap-8 mb-2 text-black"
 				@pointerdown.left.self="startFollow"
 				@pointerup="stopFollow"
 				@pointercancel="stopFollow"

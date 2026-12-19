@@ -1,6 +1,6 @@
 <script setup lang="ts">
 	import { useComputer } from '@/stores/computerStore.ts'
-	import BaseToggle from './BaseToggle.vue'
+	import BaseToggle from '@/components/bases/BaseToggle.vue'
 
 	defineProps<{
 		id: string

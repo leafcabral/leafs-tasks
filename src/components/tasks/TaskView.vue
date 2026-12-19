@@ -3,7 +3,7 @@
 	import { computed, onMounted, useTemplateRef } from 'vue'
 	import TaskItem from './TaskItem.vue'
 	import TaskOptions from './TaskOptions.vue'
-	import type { Task } from '@/models/task.model.ts'
+	import type { Task } from '@/models/TaskModel.ts'
 
 	const taskStore = useTaskStore()
 

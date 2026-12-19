@@ -2,7 +2,6 @@
 	import { ref } from 'vue'
 
 	const commands = ref<{ label: string; onclick?: () => void; to?: string }[]>([
-		{ label: 'Go to old view', to: '/' },
 		{ label: 'Add task', onclick: () => emit('addTask') },
 	])
 

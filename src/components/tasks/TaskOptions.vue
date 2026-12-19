@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import type { Task } from '@/models/task.model'
+	import type { Task } from '@/models/TaskModel'
 	import { useTaskStore } from '@/stores/tasksStore'
 	import { computed, ref } from 'vue'
 

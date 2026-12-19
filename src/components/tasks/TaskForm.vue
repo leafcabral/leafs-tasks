@@ -1,8 +1,8 @@
 <script setup lang="ts">
-	import { newTask, type Task } from '@/models/task.model'
+	import { newTask, type Task } from '@/models/TaskModel'
 	import { ref, useTemplateRef, watch } from 'vue'
-	import BaseInput from './BaseInput.vue'
-	import BaseComboBox from './BaseComboBox.vue'
+	import BaseInput from '@/components/bases/BaseInput.vue'
+	import BaseComboBox from '@/components/bases/BaseComboBox.vue'
 	import { useTaskStore } from '@/stores/tasksStore.ts'
 
 	const props = defineProps<{

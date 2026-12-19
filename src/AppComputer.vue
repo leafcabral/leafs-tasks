@@ -1,8 +1,8 @@
 <script setup lang="ts">
-	import ComputerOnOff from './components/ComputerOnOff.vue'
-	import ComputerToggle from './components/ComputerToggle.vue'
-	import Computer from './components/ComputerWrapper.vue'
-	import FileManager from './components/FileManager.vue'
+	import ComputerOnOff from './components/computer/ComputerPowerButton.vue'
+	import ComputerToggle from './components/computer/ComputerToggle.vue'
+	import Computer from './components/computer/ComputerWrapper.vue'
+	import FileManager from './components/computer/ComputerDiskDrive.vue'
 </script>
 
 <template>

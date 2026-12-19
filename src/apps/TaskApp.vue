@@ -1,12 +1,12 @@
 <script setup lang="ts">
-	import ScreenCommands from '@/components/ScreenCommands.vue'
-	import TaskView from '@/components/TaskView.vue'
+	import ScreenCommands from '@/components/screen/ScreenCommands.vue'
+	import TaskView from '@/components/tasks/TaskView.vue'
 	import { useComputer } from '@/stores/computerStore.ts'
-	import BaseWindow from '@/components/BaseWindow.vue'
+	import BaseWindow from '@/components/bases/BaseWindow.vue'
 	import { ref } from 'vue'
-	import type { Task } from '@/models/task.model.ts'
+	import type { Task } from '@/models/TaskModel'
 	import { useTaskStore } from '@/stores/tasksStore.ts'
-	import FormTask from '@/components/FormTask.vue'
+	import FormTask from '@/components/tasks/TaskForm.vue'
 
 	const computerStore = useComputer()
 	const taskStore = useTaskStore()

@@ -1,4 +1,4 @@
-import type { DateTimeString, Task } from '@/models/task.model'
+import type { DateTimeString, Task } from '@/models/TaskModel'
 import { fileSave, type FileWithHandle } from 'browser-fs-access'
 import { get as getIDB, set as setIDB } from 'idb-keyval'
 import { defineStore } from 'pinia'

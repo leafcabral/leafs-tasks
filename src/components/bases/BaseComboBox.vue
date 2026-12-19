@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import BaseInput from './BaseInput.vue'
+	import BaseInput from '@/components/bases/BaseInput.vue'
 
 	defineProps<{
 		items: unknown[]

@@ -6,6 +6,16 @@ const router = createRouter({
 		{
 			path: '/',
 			component: () => import('@/AppComputer.vue'),
+			children: [
+				{
+					path: '',
+					redirect: 'tasks',
+				},
+				{
+					path: 'tasks',
+					component: () => import('@/apps/TaskApp.vue'),
+				},
+			],
 		},
 	],
 })

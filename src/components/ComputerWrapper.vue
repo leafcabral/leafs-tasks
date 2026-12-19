@@ -19,11 +19,15 @@
 				>
 					<div
 						id="screen"
-						class="overflow-clip text-green accent-green px-4 py-3 selection:bg-green selection:text-black"
+						class="overflow-clip relative"
 						:class="!computerStore.isOn ? 'bg-black' : 'bg-screenmix'"
 						style="transition: background 500ms ease"
 					>
-						<slot name="screen"></slot>
+						<RouterView v-slot="{ Component }">
+							<Transition name="computerOnOff">
+								<component :is="Component" />
+							</Transition>
+						</RouterView>
 					</div>
 				</div>
 			</div>
@@ -58,5 +62,18 @@
 		content: '';
 		@apply absolute inset-0 pointer-events-none;
 		box-shadow: inset 0 0 15px black;
+	}
+
+	.computerOnOff-enter-active,
+	.computerOnOff-leave-active {
+		transition-duration: 500ms;
+		transition-timing-function: ease;
+		transition-property: opacity filter;
+	}
+
+	.computerOnOff-enter-from,
+	.computerOnOff-leave-to {
+		opacity: 0;
+		filter: grayscale(1);
 	}
 </style>

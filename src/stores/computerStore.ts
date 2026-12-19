@@ -6,7 +6,7 @@ import { fileOpen } from 'browser-fs-access'
 export const useComputer = defineStore('computer', () => {
 	const taskStore = useTaskStore()
 
-	const isOn = ref(false)
+	const isOn = ref(true)
 	const isFilePresent = computed(() => !!taskStore.file)
 	const fileNameLabel = computed(() => taskStore.file?.name || 'No file present')
 
